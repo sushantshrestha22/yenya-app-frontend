@@ -1,15 +1,27 @@
-name: My First Workflow
+name: Frontend CI
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
 
 jobs:
-  hello:
+  frontend-build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Print message
-        run: echo "Hello GitHub Actions!"
-        
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run lint
+        run: npm run lint
+
+      - name: Build application
+        run: npm run build
